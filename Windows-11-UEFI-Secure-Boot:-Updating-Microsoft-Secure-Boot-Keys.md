@@ -307,6 +307,67 @@ For instance, `\efi\boot\bootx64.efi` is signed with `` CN=Microsoft Windows Pro
 
 - The windows iso created by the Media creation tool [https://go.microsoft.com/fwlink/?linkid=2156295](https://go.microsoft.com/fwlink/?linkid=2156295) - it does not contain UEFI 2023 CA signed boot loader bits as well.
 
+# Reassign the Windows Recovery environment
+
+Actually, the recovery bits are not signed with UEFI CA 2023. The recovery partition seems okay but it isn't assigned anymore.
+This can be changed by specifying disk and partition.
+In my case it's disk 1 and partition 4: `reagentc /setreimage /path \\?\GLOBALROOT\device\harddisk1\partition4\Recovery\WindowsRE`.
+
+```
+reagentc /info
+Konfigurationsinformationen zur Windows-Wiederherstellungsumgebung (WinRE) und
+zur Systemwiederherstellung:
+
+    WinRE-Status:                          Disabled
+    WinRE-Ort:
+    Startkonfigurationsdaten-ID:           73cf08c0-8d26-11ef-b186-00d49e89c870
+    Ort des Wiederherstellungsimages:
+    Index des Wiederherstellungsimages:    0
+    Ort des benutzerdefinierten Images:
+    Index des benutzerdefinierten Images:  0
+
+REAGENTC.EXE: Vorgang erfolgreich.
+
+PS C:\Windows\System32> reagentc /enable
+REAGENTC.EXE: Das Windows RE-Image wurde nicht gefunden.
+
+PS C:\Windows\System32> reagentc /setreimage /path \\?\GLOBALROOT\device\harddisk1\partition4\Recovery\WindowsRE
+Verzeichnis festgelegt auf: \\?\GLOBALROOT\device\harddisk1\partition4\Recovery\WindowsRE
+
+REAGENTC.EXE: Vorgang erfolgreich.
+
+PS C:\Windows\System32> reagentc /info
+Konfigurationsinformationen zur Windows-Wiederherstellungsumgebung (WinRE) und
+zur Systemwiederherstellung:
+
+    WinRE-Status:                          Disabled
+    WinRE-Ort:
+    Startkonfigurationsdaten-ID:           73cf08c0-8d26-11ef-b186-00d49e89c870
+    Ort des Wiederherstellungsimages:
+    Index des Wiederherstellungsimages:    0
+    Ort des benutzerdefinierten Images:
+    Index des benutzerdefinierten Images:  0
+
+REAGENTC.EXE: Vorgang erfolgreich.
+
+PS C:\Windows\System32> reagentc /enable
+REAGENTC.EXE: Vorgang erfolgreich.
+
+PS C:\Windows\System32> reagentc /info
+Konfigurationsinformationen zur Windows-Wiederherstellungsumgebung (WinRE) und
+zur Systemwiederherstellung:
+
+    WinRE-Status:                          Enabled
+    WinRE-Ort:                             \\?\GLOBALROOT\device\harddisk1\partition4\Recovery\WindowsRE
+    Startkonfigurationsdaten-ID:           256ff03d-e333-11ef-b243-00d49e89c870
+    Ort des Wiederherstellungsimages:
+    Index des Wiederherstellungsimages:    0
+    Ort des benutzerdefinierten Images:
+    Index des benutzerdefinierten Images:  0
+
+REAGENTC.EXE: Vorgang erfolgreich.
+```
+
 # Microsoft Bitlocker secure boot vulnerability
 On January 17th 2025, there was a blog entry on a webpage neodyme.io, [here the pdf version of the blog entry](https://github.com/user-attachments/files/18657553/Windows.BitLocker.--.Screwed.without.a.Screwdriver.Neodyme.pdf), about a Microsoft Bitlocker vulnerability related to Secure Boot.
 
