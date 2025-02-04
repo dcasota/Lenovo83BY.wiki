@@ -307,6 +307,38 @@ For instance, `\efi\boot\bootx64.efi` is signed with `` CN=Microsoft Windows Pro
 
 - The windows iso created by the Media creation tool [https://go.microsoft.com/fwlink/?linkid=2156295](https://go.microsoft.com/fwlink/?linkid=2156295) - it does not contain UEFI 2023 CA signed boot loader bits as well.
 
+# Microsoft Bitlocker secure boot vulnerability
+On January 17th 2025, there was a blog entry on a webpage neodyme.io, [here the pdf version of the blog entry](https://github.com/user-attachments/files/18657553/Windows.BitLocker.--.Screwed.without.a.Screwdriver.Neodyme.pdf), about a Microsoft Bitlocker vulnerability related to Secure Boot.
+
+
+```
+manage-bde -protectors -get $env:systemdrive
+BitLocker-Laufwerkverschlüsselung: Konfigurationstool, Version 10.0.26100
+Copyright (C) 2013 Microsoft Corporation. Alle Rechte vorbehalten.
+
+Volume "C:" [Windows-SSD]
+Alle Schlüsselschutzvorrichtungen
+
+    TPM:
+      ID: {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}
+      PCR-Validierungsprofil:
+        7, 11
+        (Verwendet den sicheren Start für die Integritätsüberprüfung)
+
+    Numerisches Kennwort:
+      ID: {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}
+      Kennwort:
+        xxxxxx-xxxxxx-xxxxxx-xxxxxx-xxxxxx-xxxxxx-xxxxxx-xxxxxx
+      Sicherungstyp:
+        Microsoft-Kontosicherung
+        AAD-Sicherung
+        In Datei gespeichert
+
+    Externer Schlüssel:
+      ID: {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}
+      Name der externen Schlüsseldatei:
+        xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.BEK
+```
 
 # Weblinks
 
