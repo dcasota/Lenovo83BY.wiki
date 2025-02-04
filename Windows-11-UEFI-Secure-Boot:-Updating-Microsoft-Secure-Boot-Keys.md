@@ -309,7 +309,7 @@ For instance, `\efi\boot\bootx64.efi` is signed with `` CN=Microsoft Windows Pro
 
 # Reassign the Windows Recovery environment
 
-Actually, the recovery bits are not signed with UEFI CA 2023. The recovery partition seems okay but it isn't assigned anymore.
+Actually, the recovery bits are not signed with UEFI CA 2023. Beside that, the recovery partition seems okay, but it isn't assigned anymore.
 This can be changed by specifying disk and partition.
 In my case it's disk 1 and partition 4: `reagentc /setreimage /path \\?\GLOBALROOT\device\harddisk1\partition4\Recovery\WindowsRE`.
 
@@ -367,6 +367,8 @@ zur Systemwiederherstellung:
 
 REAGENTC.EXE: Vorgang erfolgreich.
 ```
+
+With this manual step, RecoveryDrive.exe does not fail anymore. The possibility is back to create an usb recovery media.
 
 # Microsoft Bitlocker secure boot vulnerability
 On January 17th 2025, there was a blog entry on a webpage neodyme.io, [here the pdf version of the blog entry](https://github.com/user-attachments/files/18657553/Windows.BitLocker.--.Screwed.without.a.Screwdriver.Neodyme.pdf), about a Microsoft Bitlocker vulnerability related to Secure Boot.
