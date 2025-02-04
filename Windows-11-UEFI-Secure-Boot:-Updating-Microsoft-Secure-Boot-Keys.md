@@ -7,7 +7,47 @@ Step 1) Install the updated certificate definitions to the DB
 Step 2) Update the Boot Manager on your device  
 Step 3) Enable recovation  
 
-Before proceeding step 3 'enable revocation', I want to be 100% sure, that the system has been updated properly because the documentation might not double-check all possible permutations.
+### Step 1: Add Microsoft Windows UEFI CA 2023 to system DB
+The first DB update will add the Microsoft Windows UEFI CA 2023 to the system DB. Install the updated certificate definitions to the DB.
+The new Microsoft Windows UEFI CA 2023 will be used to sign Windows boot components prior to the expiration of the Windows Production CA 2011.
+First, the check results as false.
+```
+[System.Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI db).bytes) -match ‘Windows UEFI CA 2023’
+False
+```
+
+Apply the AvailableUpdates settings and reboot twice.
+```
+reg add HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Secureboot /v AvailableUpdates /t REG_DWORD /d 0x40 /f
+# reboot twice
+```
+
+Check again.
+```
+[System.Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI db).bytes) -match ‘Windows UEFI CA 2023’
+True
+```
+
+### Step 2: Update the Boot Manager on device
+
+```
+reg add HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Secureboot /v AvailableUpdates /t REG_DWORD /d 0x100 /f
+# Reboot twice
+```
+
+Check the properties > Digital Signatures > Windows UEFI CA 2023
+```
+mountvol s: /S
+$cert = Get-PfxCertificate -FilePath "S:\EFI\Microsoft\Boot\bootmgfw.efi"
+$cert.Issuer
+CN=Windows UEFI CA 2023, O=Microsoft Corporation, C=US
+$cert.GetExpirationDateString()
+20.08.2025 21:30:17
+mountvol s: /D
+```
+
+
+Before processing step 3 'enable revocation', I want to be 100% sure, that the system has been updated properly because the documentation might not double-check all possible permutations.
 
 Who can help me with this? The following contains information, check of certificates on ESP, on system partition and on recovery partition, and questions.  
 
