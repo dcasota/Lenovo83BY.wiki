@@ -46,7 +46,7 @@ $cert.GetExpirationDateString()
 mountvol s: /D
 ```
 
-
+### Step 3: Enable Revocation (Prephase)
 Before processing step 3 'enable revocation', I want to be 100% sure, that the system has been updated properly because the documentation might not double-check all possible permutations.
 
 Who can help me with this? The following contains information, check of certificates on ESP, on system partition and on recovery partition, and questions.  
