@@ -12,7 +12,7 @@ The first DB update will add the Microsoft Windows UEFI CA 2023 to the system DB
 The new Microsoft Windows UEFI CA 2023 will be used to sign Windows boot components prior to the expiration of the Windows Production CA 2011.
 First, the check results as false.
 ```
-[System.Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI db).bytes) -match ‘Windows UEFI CA 2023’
+[System.Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI db).bytes) -match 'Windows UEFI CA 2023'
 False
 ```
 
@@ -24,7 +24,7 @@ reg add HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Secureboot /v Availa
 
 Check again.
 ```
-[System.Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI db).bytes) -match ‘Windows UEFI CA 2023’
+[System.Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI db).bytes) -match 'Windows UEFI CA 2023'
 True
 ```
 
@@ -454,7 +454,40 @@ PS C:\Windows\System32> $cert.Issuer
 CN=Windows UEFI CA 2023, O=Microsoft Corporation, C=US
 ```
 
-In addition, let's see what has been done with that script.
+On a fresh installled Windows 11 virtual machine on VMware Workstation using the Windows11_redacted.iso, here some findings:
+```
+[System.Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI db).bytes) -match 'Windows UEFI CA 2023'
+# True
+mountvol s: /S
+$cert = Get-PfxCertificate -FilePath "S:\EFI\Microsoft\Boot\bootmgfw.efi"
+$cert.Issuer
+# CN=Microsoft Windows Production PCA 2011, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+$cert.GetExpirationDateString()
+# 11/14/2024 8:20:09 PM
+$cert = Get-PfxCertificate -FilePath "S:\EFI\Microsoft\Boot\bootmgr.efi"
+$cert.Issuer
+# CN=Microsoft Windows Production PCA 2011, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+$cert = Get-PfxCertificate -FilePath "s:\EFI\Microsoft\Boot\SecureBootRecovery.efi"
+$cert.Issuer
+# CN=Microsoft Windows Production PCA 2011, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+mountvol s: /D
+Set-Partition -DiskNumber 0 -PartitionNumber 4 -NewDriveLetter Z
+$cert = Get-PfxCertificate -FilePath "Z:\Recovery\WindowsRE\winre.wim"
+$cert.Issuer
+# CN=Microsoft Root Certificate Authority 2011, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Remove-PartitionAccessPath -DiskNumber 0 -PartitionNumber 4 -AccessPath "Z:"
+```
+The status correlates to step1. Hence, step2 has to be applied.
+```
+reg add HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Secureboot /v AvailableUpdates /t REG_DWORD /d 0x100 /f
+# Reboot twice
+shutdown /r /t 0
+```
+
+After the second reboot, updates are being installed.
+![image](https://github.com/user-attachments/assets/ef167382-3d41-4bf0-9110-5a3020f40000)
+
+But, surprisingly nothing has changed. Same result as before the updates. To be continued.
 
 # Weblinks
 
