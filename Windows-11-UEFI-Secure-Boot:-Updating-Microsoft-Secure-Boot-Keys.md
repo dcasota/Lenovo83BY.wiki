@@ -489,6 +489,10 @@ After the second reboot, updates are being installed.
 
 But, surprisingly nothing has changed. Same result as before the updates. To be continued.
 
+On the virtual machine setting, select 'Enable VBS support'. With this, under UEFI, 'secure boot' automaticall is selected as well.
+![image](https://github.com/user-attachments/assets/9cd1a533-e528-41a8-ae67-d5e2e6107ffb)
+
+
 # Weblinks
 
 ## Microsoft Support and Tech Community  
