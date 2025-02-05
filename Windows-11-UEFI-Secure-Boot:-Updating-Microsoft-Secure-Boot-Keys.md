@@ -411,6 +411,7 @@ Alle Schlüsselschutzvorrichtungen
 [3] https://techcommunity.microsoft.com/blog/windows-itpro-blog/updating-microsoft-secure-boot-keys/4055324  
 [4] https://techcommunity.microsoft.com/blog/hardwaredevcenter/updated-uefi-signing-requirements/1062916  
 [5] https://support.microsoft.com/en-us/topic/kb5025175-updating-the-winre-partition-on-deployed-devices-to-address-security-vulnerabilities-in-cve-2022-41099-ba6621fa-5a9f-48f1-9ca3-e13eb56fb589  
+[6] https://support.microsoft.com/en-us/topic/updating-windows-bootable-media-to-use-the-pca2023-signed-boot-manager-d4064779-0e4e-43ac-b2ce-24f434fcfa0f    
 
 ## Weblinks Microsoft Learn and Github  
 [1] https://github.com/microsoft/secureboot_objects  
@@ -425,6 +426,7 @@ Alle Schlüsselschutzvorrichtungen
 [4] https://garytown.com/powershell-script-kb5025885-how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023-24932  
 [5] https://superuser.com/questions/1867093/setting-up-secure-dual-boot-w-tpm2-and-whole-disk-hardware-encryption-for-ope  
 [6] https://www.anoopcnair.com/powershell-script-to-update-winre-fix-bitlocker/  
+[7] https://www.borncity.com/blog/2025/02/05/windows-10-11-kb5053484-neues-ps-script-fuer-zertifikate-in-boot-medien/  
 
 ## Articles about how to avoid TPM  
 * https://github.com/AveYo/MediaCreationTool.bat/issues/382  
