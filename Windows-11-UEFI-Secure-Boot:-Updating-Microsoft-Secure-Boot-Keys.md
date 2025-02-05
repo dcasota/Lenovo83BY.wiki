@@ -297,6 +297,18 @@ Microsoft Corporation1200U)Microsoft Root Certi
 Microsoft Corporation10Windows UEFI CA 2023
 ```
 
+A better solutions is to use the `Get-UEFIDatabaseSignatures.ps1` from https://github.com/cjee21/Check-UEFISecureBootVariables/.
+
+```
+import-module Get-UEFIDatabaseSignatures.ps1
+(Get-SecureBootUEFI -Name db | Get-UEFIDatabaseSignatures).SignatureList.SignatureData | select-object {$_.Issuer +" : "+ $_.Subject}
+CN=Microsoft Root Certificate Authority 2010, O=Microsoft Corporation, L=Redmond, S=Washington, C=US : CN=Microsoft Windows Production PCA 2011, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+CN=Microsoft Corporation Third Party Marketplace Root, O=Microsoft Corporation, L=Redmond, S=Washington, C=US : CN=Microsoft Corporation UEFI CA 2011, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+CN=[Hersteller-spezifisch] : CN=[Hersteller-spezifisch]
+CN=Microsoft Root Certificate Authority 2010, O=Microsoft Corporation, L=Redmond, S=Washington, C=US : CN=Windows UEFI CA 2023, O=Microsoft Corporation, C=US
+
+```
+
 *Question 5: With Step 3 'enable revocation' will the 'Microsof\*?H??poration UEFI CA 2011' entry be removed as well or must it be removed manually? How?*
 
 I've checked Microsoft ISO builds
