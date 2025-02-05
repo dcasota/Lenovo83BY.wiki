@@ -406,7 +406,7 @@ Alle Schlüsselschutzvorrichtungen
 ## Update Februar 5th 2025
 In https://support.microsoft.com/en-us/topic/updating-windows-bootable-media-to-use-the-pca2023-signed-boot-manager-d4064779-0e4e-43ac-b2ce-24f434fcfa0f there is a script which creates a 'Windows UEFI CA 2023'-updated Windows 11 media.
 
-The source Windows11.iso in the following example has been created from the emdia creation tool https://go.microsoft.com/fwlink/?linkid=2156295](https://go.microsoft.com/fwlink/?linkid=2156295.
+The source Windows11.iso in the following example has been created from the media creation tool https://go.microsoft.com/fwlink/?linkid=2156295](https://go.microsoft.com/fwlink/?linkid=2156295.
 
 Start Make2023BootableMedia.ps1 and specify necessary parameters.
 ```
