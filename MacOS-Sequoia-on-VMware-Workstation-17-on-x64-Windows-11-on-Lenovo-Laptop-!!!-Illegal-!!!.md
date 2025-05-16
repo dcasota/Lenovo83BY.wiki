@@ -21,6 +21,7 @@ So, buy Apple hardware. Without an Apple MacBook Pro/M4/.. you should not take a
 4. Create a MacOS virtual machine
    After the patch, in Virtual Machine Wizard, in Guest Operating System selection there is a new option "Apple macOS".
    Select the version of your personal Apple OS image.
+   Choose wisely the specification for the vm e.g. enough storage space, RAM, CPU, etc.
    Attach the Apple OS image iso as cdrom.
 
 5. Edit MacOS VMX File
@@ -35,6 +36,9 @@ So, buy Apple hardware. Without an Apple MacBook Pro/M4/.. you should not take a
 7. Install VMware Tools (optional, but recommended)
 
 8. Proceed with MacOS Software Updates
+
+   ![image](https://github.com/user-attachments/assets/249a6d5f-b362-4ec9-b3d4-fdc3bef37337)
+
 
 9. Install software e.g. brew, docker, etc.
 
