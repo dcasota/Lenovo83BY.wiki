@@ -30,7 +30,7 @@ So, buy Apple hardware. Without an Apple MacBook Pro/M4/.. you should not take a
    ```
 
 6. Boot from your MacOS on VMware on Windows 11
-   On one of the first welcome screens, go to the disk utility and format the disk using the Apple Disk File System.
+   On one of the first welcome screens, go to the disk utility and format the foreseen disk using the Apple File System (APFS).
    Continue with the setup.
 
 7. Install VMware Tools (optional, but recommended)
@@ -39,8 +39,13 @@ So, buy Apple hardware. Without an Apple MacBook Pro/M4/.. you should not take a
 
    ![image](https://github.com/user-attachments/assets/249a6d5f-b362-4ec9-b3d4-fdc3bef37337)
 
-
 9. Install software e.g. brew, docker, etc.
 
+10. At the end, cleanup the environment.
+    - Wipe out the virtual machine and backups,
+    - Apply .\win-uninstall.cmd
+    - Uninstall VMware Workstation and reinstall from scratch.
 
 
+### Legal
+This blog entry is not for wrong understood education! Apple, Broadcom (VMware) and Microsoft - respect their Software License Agreement.
