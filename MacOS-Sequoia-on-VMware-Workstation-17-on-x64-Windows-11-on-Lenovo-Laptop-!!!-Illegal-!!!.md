@@ -40,6 +40,21 @@ So, buy Apple hardware. Without an Apple MacBook Pro/M4/.. you should not take a
    ![image](https://github.com/user-attachments/assets/249a6d5f-b362-4ec9-b3d4-fdc3bef37337)
 
 9. Install software e.g. brew, docker, etc.
+   ```
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   brew install docker
+
+   brew install python
+   open -e ~/.zprofile
+   # add
+   # export PATH="$(brew --prefix python)/libexec/bin:$PATH"
+   source ~/.zprofile
+   python --version
+   python -m venv ./env
+   source ./env/bin/activate
+
+   brew install ollama
+   ```
 
 10. At the end, cleanup the environment.
     - Wipe out the virtual machine and backups,
