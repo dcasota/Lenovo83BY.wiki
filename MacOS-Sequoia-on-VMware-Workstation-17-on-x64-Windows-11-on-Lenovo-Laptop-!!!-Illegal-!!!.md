@@ -79,8 +79,10 @@ So, buy Apple hardware. Without an Apple MacBook Pro/M4/.. you should not take a
    # Add these packages if torch.distributed is needed
    conda install pkg-config libuv
    python3 setup.py develop
-
-
+   # Building pytorch on macOS x64
+   # https://discuss.pytorch.org/t/building-pytorch-2-6-0-from-source-on-macos-x86-64-intel/216283/2
+   
+   # Brew example using Ollama
    brew install ollama
    ```
 
