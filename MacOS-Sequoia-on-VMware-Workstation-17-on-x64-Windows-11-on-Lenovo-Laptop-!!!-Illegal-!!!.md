@@ -53,10 +53,35 @@ So, buy Apple hardware. Without an Apple MacBook Pro/M4/.. you should not take a
    python -m venv ./env
    source ./env/bin/activate
 
-   # brew examples
-   brew install ollama
-   brew install pytorch
+   # install conda
+   # https://docs.conda.io/projects/conda/en/stable/user-guide/install/macos.html#
+   curl -J -L -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
+   chmod a+x ./Miniconda3-latest-MacOSX-x86_64.sh
+   ./Miniconda3-latest-MacOSX-x86_64.sh -b -p $HOME/miniconda
+   source ./env/bin/activate
+   export PATH=/Users/dcasota/miniconda/bin:$PATH
+   /Users/dcasota/miniconda/bin/conda init --all
    
+   # install pytorch does not work brew install pytorch 
+   # Example how to  build on macOS
+   # https://github.com/pytorch/pytorch?tab=readme-ov-file#install-dependencies
+   git clone https://github.com/pytorch/pytorch
+   cd pytorch
+   # if you are updating an existing checkout
+   git submodule sync
+   git submodule update --init --recursive
+   
+   conda install cmake ninja
+   # Run this command from the PyTorch directory after cloning the source code using the “Get the PyTorch Source“ section below
+   pip install -r requirements.txt  
+   # Add this package on intel x86 processor machines only
+   pip install mkl-static mkl-include
+   # Add these packages if torch.distributed is needed
+   conda install pkg-config libuv
+   python3 setup.py develop
+
+
+   brew install ollama
    ```
 
 10. At the end, cleanup the environment.
