@@ -53,7 +53,10 @@ So, buy Apple hardware. Without an Apple MacBook Pro/M4/.. you should not take a
    python -m venv ./env
    source ./env/bin/activate
 
+   # brew examples
    brew install ollama
+   brew install pytorch
+   
    ```
 
 10. At the end, cleanup the environment.
